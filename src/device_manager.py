@@ -15,6 +15,7 @@ def is_torch_available() -> bool:
     """检查 PyTorch 是否可用"""
     try:
         import torch
+
         return True
     except ImportError:
         return False
@@ -26,6 +27,7 @@ def is_cuda_available() -> bool:
         return False
     try:
         import torch
+
         return torch.cuda.is_available()
     except Exception:
         return False
@@ -37,6 +39,7 @@ def get_cuda_device_count() -> int:
         return 0
     try:
         import torch
+
         return torch.cuda.device_count()
     except Exception:
         return 0
@@ -46,6 +49,7 @@ def is_onnxruntime_available() -> bool:
     """检查 ONNX Runtime 是否可用"""
     try:
         import onnxruntime
+
         return True
     except ImportError:
         return False
@@ -57,6 +61,7 @@ def get_onnxruntime_providers() -> List[str]:
         return []
     try:
         import onnxruntime
+
         return onnxruntime.get_available_providers()
     except Exception:
         return []
@@ -89,6 +94,7 @@ def detect_device(device_config: str = "auto") -> str:
             if cuda_count > 0:
                 try:
                     import torch
+
                     logger.info(f"检测到 {cuda_count} 个 CUDA 设备:")
                     for i in range(cuda_count):
                         device_name = torch.cuda.get_device_name(i)
@@ -139,8 +145,7 @@ def detect_device(device_config: str = "auto") -> str:
 
 
 def get_onnx_providers(
-    device: str,
-    custom_providers: Optional[str] = None
+    device: str, custom_providers: Optional[str] = None
 ) -> List[str]:
     """
     根据设备配置和自定义提供者获取 ONNX Runtime 执行提供者
@@ -211,6 +216,7 @@ def print_device_info():
     # PyTorch 信息
     if is_torch_available():
         import torch
+
         logger.info(f"PyTorch 版本: {torch.__version__}")
         logger.info(f"CUDA 可用: {torch.cuda.is_available()}")
         if torch.cuda.is_available():
@@ -227,6 +233,7 @@ def print_device_info():
     # ONNX Runtime 信息
     if is_onnxruntime_available():
         import onnxruntime
+
         logger.info(f"ONNX Runtime 版本: {onnxruntime.__version__}")
         providers = onnxruntime.get_available_providers()
         logger.info(f"ONNX 可用执行提供者: {providers}")
